@@ -45,9 +45,10 @@ module.exports = function (ctx) {
     // Full list of options: https://quasar.dev/quasar-cli/quasar-conf-js#Property%3A-build
     build: {
       env: {
-        API: ctx.dev
-          ? 'http://localhost:3000'
-          : 'https://miniattic.herokuapp.com'
+        // MINIATTIC_API 可以覆寫（例如用正式打包版本接本機後端測試）
+        API: process.env.MINIATTIC_API || (ctx.dev
+          ? 'http://localhost:8787'
+          : 'https://miniattic-api.bolaslien.com')
       },
       vueRouterMode: 'hash', // available values: 'hash', 'history'
 
