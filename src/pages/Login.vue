@@ -21,6 +21,7 @@
       <q-btn label="重設" type="reset"></q-btn>
       <q-btn label="註冊" to="reg"></q-btn>
           </q-form>
+      <p class="text-caption text-grey-7 q-mt-md">示範店長帳號：admin@miniattic.test／密碼 admin1234（資料每天凌晨 3 點清回預設）</p>
     </div>
   </q-page>
 </template>
