@@ -3,7 +3,7 @@
     <div class="row q-ma-md">
       <q-table
         title="分類列表"
-        :data="data"
+        :rows="data"
         :columns="columns"
         row-key="name"
         class="col-lg-6 col-sm-12"

@@ -9,6 +9,7 @@
     </q-card>
 
     <q-card flat bordered>
+      <!-- eslint-disable-next-line vue/no-v-text-v-html-on-component -->
       <q-card-section v-html="editor" />
     </q-card>
   </div>

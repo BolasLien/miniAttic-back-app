@@ -27,7 +27,7 @@
       v-model="leftDrawerOpen"
       show-if-above
       bordered
-      content-class="bg-grey-1"
+      class="bg-grey-1"
     >
       <q-list>
         <q-item-label
@@ -55,7 +55,12 @@
 <script>
 import EssentialLink from 'components/EssentialLink.vue'
 import ExpansionItem from 'components/ExpansionItem.vue'
-import path from 'path'
+
+// 取副檔名（含「.」），同 Node 的 path.extname；瀏覽器打包不再內建 path 模組
+const extname = name => {
+  const dot = name.lastIndexOf('.')
+  return dot > 0 ? name.slice(dot) : ''
+}
 
 export default {
   name: 'MainLayout',
@@ -145,7 +150,7 @@ export default {
         // formData可以同時傳送檔案和表單資料
         const fd = new FormData()
         // append(欄位, 檔案, 檔名)
-        fd.append('image', data.file, data.item + path.extname(data.file.name))
+        fd.append('image', data.file, data.item + extname(data.file.name))
         fd.append('collection', collection)
 
         this.$axios

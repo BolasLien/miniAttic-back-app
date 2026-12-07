@@ -3,7 +3,7 @@
   <div class="q-pa-md">
     <q-table
       title="訂單列表"
-      :data="data"
+      :rows="data"
       :columns="columns"
       row-key="name"
       :pagination="initialPagination"

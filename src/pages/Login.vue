@@ -54,7 +54,8 @@ export default {
             // alert('登入成功')
             this.$q.dialog({
               title: 'alert',
-              message: '登入成功'
+              message: '登入成功',
+              noRouteDismiss: true // Quasar 2 換頁會自動關掉對話框；這裡登入後馬上換頁，保持 Quasar 1 的行為
             })
             // 呼叫 vuex 的登入
             this.$store.commit('login', data)

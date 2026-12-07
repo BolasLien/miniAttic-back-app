@@ -1,10 +1,8 @@
-import Vue from 'vue'
-import VueRouter from 'vue-router'
+import { defineRouter } from '#q-app'
+import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
 
 import routes from './routes'
 import store from '../store/index'
-
-Vue.use(VueRouter)
 
 /*
  * If not building with SSR mode, you can
@@ -15,25 +13,24 @@ Vue.use(VueRouter)
  * with the Router instance.
  */
 
-export default function (/* { store, ssrContext } */) {
-  const Router = new VueRouter({
-    scrollBehavior: () => ({ x: 0, y: 0 }),
+export default defineRouter(() => {
+  const createHistory = import.meta.env.QUASAR_VUE_ROUTER_MODE === 'history' ? createWebHistory : createWebHashHistory
+
+  const Router = createRouter({
+    scrollBehavior: () => ({ left: 0, top: 0 }),
     routes,
 
-    // Leave these as they are and change in quasar.conf.js instead!
-    // quasar.conf.js -> build -> vueRouterMode
-    // quasar.conf.js -> build -> publicPath
-    mode: process.env.VUE_ROUTER_MODE,
-    base: process.env.VUE_ROUTER_BASE
+    // Leave this as is and make changes in quasar.config.js instead!
+    // quasar.config.js -> build -> vueRouterMode
+    // quasar.config.js -> build -> publicPath
+    history: createHistory(import.meta.env.QUASAR_VUE_ROUTER_BASE)
   })
 
-  Router.beforeEach((to, from, next) => {
-    if (to.meta.login && !store().state.user) {
-      next('/login')
-    } else {
-      next()
+  Router.beforeEach((to) => {
+    if (to.meta.login && !store.state.user) {
+      return '/login'
     }
   })
 
   return Router
-}
+})

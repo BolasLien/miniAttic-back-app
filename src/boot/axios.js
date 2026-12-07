@@ -1,7 +1,10 @@
-import Vue from 'vue'
+import { defineBoot } from '#q-app'
 import axios from 'axios'
 import VueAxios from 'vue-axios'
 
 axios.defaults.withCredentials = true
-Vue.use(VueAxios, axios)
-Vue.prototype.$axios = axios
+
+export default defineBoot(({ app }) => {
+  app.use(VueAxios, axios)
+  app.config.globalProperties.$axios = axios
+})

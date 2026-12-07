@@ -3,7 +3,7 @@
     <div class="row q-ma-md">
       <q-table
         title="付款方式"
-        :data="data"
+        :rows="data"
         :columns="columns"
         row-key="name"
         class="col-lg-12 col-sm-12"
