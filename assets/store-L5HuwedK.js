@@ -1,0 +1,1 @@
+import{nt as e,rt as t}from"./index-Dxz_iZtK.js";var n=t(({app:t})=>{t.use(e)});export{n as default};
